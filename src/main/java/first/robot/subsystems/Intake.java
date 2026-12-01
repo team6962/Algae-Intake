@@ -1,14 +1,10 @@
-package first.robot.Intake;
+package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Volts;
 
-import java.util.function.Supplier;
-
 import org.wpilib.units.measure.Angle;
-import org.wpilib.units.measure.AngularVelocity;
-import org.wpilib.units.measure.Voltage;
 
-import com.ctre.phoenix6.StatusSignal;
+import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -17,26 +13,29 @@ import com.team6962.lib.StateMachine;
 public class Intake extends StateMachine<IntakeState> {
     private TalonFX rollerMotor;
     private TalonFX pivotMotor;
-    private StatusSignal<AngularVelocity> velocitySignal;
     private VoltageOut voltageRequest = new VoltageOut(0.0);
 
-    public Intake(TalonFX pivotMotor, TalonFX rollerMotor) {
-        this.pivotMotor = pivotMotor;
-        this.rollerMotor = rollerMotor;
+    public Intake() {
+        this.pivotMotor = new TalonFX(IntakeConstants.PIVOT_MOTOR_ID, new CANBus("canivore"));
+        this.rollerMotor = new TalonFX(IntakeConstants.ROLLER_MOTOR_ID, new CANBus("canivore"));
         pivotMotor.getConfigurator().apply(IntakeConstants.PIVOT_MOTOR_CONFIGURATION);
         rollerMotor.getConfigurator().apply(IntakeConstants.ROLLER_MOTOR_CONFIGURATION);
 
-        
+        zeroPivot();
         setState(IntakeState.IDLE);
     }
 
     public void setPivotAngle(Angle targetAngle) {
         pivotMotor.setControl(new MotionMagicVoltage(targetAngle)
-            .withFeedForward(IntakeConstants.PIVOT_MOTOR_CONFIGURATION.Slot0.kG * Math.cos(pivotMotor.getPosition().getValueAsDouble() * 2 * Math.PI)));
+            .withFeedForward(IntakeConstants.kG * Math.cos(pivotMotor.getPosition().getValueAsDouble() * 2 * Math.PI)));
     }
 
     public void setRollerVoltage(double volts) {
         rollerMotor.setControl(voltageRequest.withOutput(Volts.of(volts)));
+    }
+
+    public void zeroPivot() {
+        pivotMotor.setPosition(IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS);
     }
 
     @Override

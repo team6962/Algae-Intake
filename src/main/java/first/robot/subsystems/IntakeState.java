@@ -1,4 +1,4 @@
-package first.robot.Intake;
+package first.robot.subsystems;
 
 public enum IntakeState {
     IDLE,
