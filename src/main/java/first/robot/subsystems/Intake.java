@@ -41,9 +41,9 @@ public class Intake extends StateMachine<IntakeState> {
     public void periodic(IntakeState currentState) {
 
         switch (currentState) {
-            case IDLE -> {setPivotAngle(IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(0.0);}
-            case INTAKING -> {setPivotAngle(IntakeConstants.MAX_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(12.0);}
-            case EXTAKING -> {setPivotAngle(IntakeConstants.MAX_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(-12.0);}
+            case IDLE -> {setPivotAngle(IntakeState.IDLE.getAngle()); setRollerVoltage(IntakeState.IDLE.getVoltage());}
+            case INTAKING -> {setPivotAngle(IntakeState.INTAKING.getAngle()); setRollerVoltage(IntakeState.INTAKING.getVoltage());}
+            case EXTAKING -> {setPivotAngle(IntakeState.EXTAKING.getAngle()); setRollerVoltage(IntakeState.EXTAKING.getVoltage());}
         }
     }
 }
