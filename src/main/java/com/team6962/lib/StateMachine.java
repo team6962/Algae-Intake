@@ -64,4 +64,9 @@ public class StateMachine<T> implements Mechanism {
     public Command setStateCommand(T newState) {
         return Command.noRequirements(co -> setState(newState)).named("Set State to " + newState);
     }
+
+    public void periodic() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'periodic'");
+    }
 }
