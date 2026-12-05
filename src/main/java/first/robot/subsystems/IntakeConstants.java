@@ -26,16 +26,16 @@ public class IntakeConstants {
     public static final Distance COM_TO_ROTATION_AXIS_DISTANCE = Inches.of(8.726682);
     public static final Mass MOVING_MASS = Pounds.of(3.677);
     public static final MomentOfInertia MOI = KilogramSquareMeters.of(0.139632); 
-    public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291);
-    public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(133.04726291);
-    public static final double kG = 0.240;
+    public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291); //Probably incorrect, recheck
+    public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(133.04726291); //Probably incorrect, recheck
+    public static final double kG = 0.240; 
     public static final CANBus CAN_BUS = new CANBus("canivore");
     
     public static final TalonFXConfiguration ROLLER_MOTOR_CONFIGURATION = 
     new TalonFXConfiguration()
         .withMotorOutput(
             new MotorOutputConfigs()
-                .withInverted(InvertedValue.Clockwise_Positive));
+                .withInverted(InvertedValue.Clockwise_Positive)); //Probably incorrect, recheck
     
 
     public static final TalonFXConfiguration PIVOT_MOTOR_CONFIGURATION = 
