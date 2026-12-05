@@ -4,7 +4,6 @@ import static org.wpilib.units.Units.Volts;
 
 import org.wpilib.units.measure.Angle;
 
-import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -16,8 +15,8 @@ public class Intake extends StateMachine<IntakeState> {
     private VoltageOut voltageRequest = new VoltageOut(0.0);
 
     public Intake() {
-        this.pivotMotor = new TalonFX(IntakeConstants.PIVOT_MOTOR_ID, new CANBus("canivore"));
-        this.rollerMotor = new TalonFX(IntakeConstants.ROLLER_MOTOR_ID, new CANBus("canivore"));
+        this.pivotMotor = new TalonFX(IntakeConstants.PIVOT_MOTOR_ID, IntakeConstants.CAN_BUS);
+        this.rollerMotor = new TalonFX(IntakeConstants.ROLLER_MOTOR_ID, IntakeConstants.CAN_BUS);
         pivotMotor.getConfigurator().apply(IntakeConstants.PIVOT_MOTOR_CONFIGURATION);
         rollerMotor.getConfigurator().apply(IntakeConstants.ROLLER_MOTOR_CONFIGURATION);
 
