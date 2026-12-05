@@ -10,6 +10,7 @@ import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.Mass;
 import org.wpilib.units.measure.MomentOfInertia;
 
+import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.FeedbackConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
@@ -28,6 +29,7 @@ public class IntakeConstants {
     public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291);
     public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(133.04726291);
     public static final double kG = 0.521;
+    public static final CANBus CAN_BUS = new CANBus("canivore");
     
     public static final TalonFXConfiguration ROLLER_MOTOR_CONFIGURATION = 
     new TalonFXConfiguration()
