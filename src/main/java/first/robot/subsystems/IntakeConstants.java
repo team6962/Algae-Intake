@@ -26,16 +26,22 @@ public class IntakeConstants {
     public static final Distance COM_TO_ROTATION_AXIS_DISTANCE = Inches.of(8.726682);
     public static final Mass MOVING_MASS = Pounds.of(3.677);
     public static final MomentOfInertia MOI = KilogramSquareMeters.of(0.139632); 
+<<<<<<< HEAD
     public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291);
     public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(90);
     public static final double kG = 0.521;
+=======
+    public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291); 
+    public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(90.0); //some amout of safety 
+    public static final double kG = 0.240; 
+>>>>>>> d3412fbe61b7243887dcf1d62a7d1181277eb25a
     public static final CANBus CAN_BUS = new CANBus("canivore");
     
     public static final TalonFXConfiguration ROLLER_MOTOR_CONFIGURATION = 
     new TalonFXConfiguration()
         .withMotorOutput(
             new MotorOutputConfigs()
-                .withInverted(InvertedValue.Clockwise_Positive));
+                .withInverted(InvertedValue.Clockwise_Positive)); 
     
 
     public static final TalonFXConfiguration PIVOT_MOTOR_CONFIGURATION = 
@@ -45,9 +51,9 @@ public class IntakeConstants {
                 .withInverted(InvertedValue.CounterClockwise_Positive))
         .withSlot0(
             new Slot0Configs()
-                .withKA(0.026)
-                .withKP(21.285)
-                .withKD(0.947)
+                .withKA(0.005)
+                .withKP(18.328)
+                .withKD(0.398)
                 .withKV(0.643)
         )
         .withFeedback(

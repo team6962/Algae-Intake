@@ -1,7 +1,5 @@
 package first.robot.subsystems;
 
-import static org.wpilib.units.Units.Volts;
-
 import org.wpilib.units.measure.Angle;
 
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
@@ -13,6 +11,7 @@ public class Intake extends StateMachine<IntakeState> {
     private TalonFX rollerMotor;
     private TalonFX pivotMotor;
     private VoltageOut voltageRequest = new VoltageOut(0.0);
+    private MotionMagicVoltage motionMagicRequest= new MotionMagicVoltage(0);
 
     public Intake() {
         this.pivotMotor = new TalonFX(IntakeConstants.PIVOT_MOTOR_ID, IntakeConstants.CAN_BUS);
@@ -23,35 +22,27 @@ public class Intake extends StateMachine<IntakeState> {
         setState(IntakeState.IDLE);
     }
 
-    public void setPivotAngle(Angle targetAngle) {
-        pivotMotor.setControl(new MotionMagicVoltage(targetAngle)
+    private void setPivotAngle(Angle targetAngle) {
+        pivotMotor.setControl(motionMagicRequest.withPosition(targetAngle)
             .withFeedForward(IntakeConstants.kG * Math.cos(pivotMotor.getPosition().getValueAsDouble() * 2 * Math.PI)));
     }
 
-    public void setRollerVoltage(double volts) {
-        rollerMotor.setControl(voltageRequest.withOutput(Volts.of(volts)));
+    private void setRollerVoltage(double Voltage) {
+        rollerMotor.setControl(voltageRequest.withOutput(Voltage));
     }
 
     public void zeroPivot() {
         pivotMotor.setPosition(IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS);
     }
 
-    @Override
-    public void onTransition(IntakeState newState) {
-        switch(newState) {
-            case IDLE -> {setPivotAngle(IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(0.0);}
-            case INTAKING -> {setPivotAngle(IntakeConstants.MAX_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(12.0);}
-            case EXTAKING -> {setPivotAngle(IntakeConstants.MAX_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(-12.0);}
-        }
-    }
 
     @Override
     public void periodic(IntakeState currentState) {
 
         switch (currentState) {
-            case IDLE -> {setPivotAngle(IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(0.0);}
-            case INTAKING -> {setPivotAngle(IntakeConstants.MAX_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(12.0);}
-            case EXTAKING -> {setPivotAngle(IntakeConstants.MAX_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(-12.0);}
+            case IDLE -> {setPivotAngle(IntakeState.IDLE.getAngle()); setRollerVoltage(IntakeState.IDLE.getVoltage());}
+            case INTAKING -> {setPivotAngle(IntakeState.INTAKING.getAngle()); setRollerVoltage(IntakeState.INTAKING.getVoltage());}
+            case EXTAKING -> {setPivotAngle(IntakeState.EXTAKING.getAngle()); setRollerVoltage(IntakeState.EXTAKING.getVoltage());}
         }
     }
 }
