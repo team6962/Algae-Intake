@@ -30,7 +30,7 @@ public class Intake extends StateMachine<IntakeState> {
             .withFeedForward(IntakeConstants.kG * Math.cos(pivotMotor.getPosition().getValueAsDouble() * 2 * Math.PI)));
     }
 
-    public void setRollerVoltage(double volts) {
+    private void setRollerVoltage(double volts) {
         rollerMotor.setControl(voltageRequest.withOutput(Volts.of(volts)));
     }
 
