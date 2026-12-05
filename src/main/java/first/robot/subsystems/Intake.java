@@ -32,7 +32,7 @@ public class Intake extends StateMachine<IntakeState> {
     }
 
     public void zeroPivot() {
-        pivotMotor.setPosition(IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS);
+        pivotMotor.setPosition(IntakeConstants.MIN_ANGLE_ARM);
     }
 
 

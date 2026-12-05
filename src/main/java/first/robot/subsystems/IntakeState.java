@@ -6,9 +6,9 @@ import org.wpilib.units.measure.Voltage;
 import com.ctre.phoenix6.ffi.StatusSignalNative.return_values_t;
 
 public enum IntakeState {
-    IDLE (IntakeConstants.MAX_ANGLE_COM_WRT_ROTATION_AXIS,0.0),
-    INTAKING (IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS, 12.0),
-    EXTAKING (IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS, -12.0);
+    IDLE (IntakeConstants.MAX_ANGLE_ARM,0.0),
+    INTAKING (IntakeConstants.MIN_ANGLE_ARM, 12.0),
+    EXTAKING (IntakeConstants.MIN_ANGLE_ARM, -12.0);
 
     private final Angle pivotAngle;
     private final double voltage;
