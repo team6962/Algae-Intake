@@ -1,9 +1,6 @@
 package first.robot.subsystems;
 
 import org.wpilib.units.measure.Angle;
-import org.wpilib.units.measure.Voltage;
-
-import com.ctre.phoenix6.ffi.StatusSignalNative.return_values_t;
 
 public enum IntakeState {
     IDLE (IntakeConstants.MAX_ANGLE_ARM,0.0),
