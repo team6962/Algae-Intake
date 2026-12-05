@@ -26,15 +26,9 @@ public class IntakeConstants {
     public static final Distance COM_TO_ROTATION_AXIS_DISTANCE = Inches.of(8.726682);
     public static final Mass MOVING_MASS = Pounds.of(3.677);
     public static final MomentOfInertia MOI = KilogramSquareMeters.of(0.139632); 
-<<<<<<< HEAD
-    public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291);
-    public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(90);
-    public static final double kG = 0.521;
-=======
     public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291); 
     public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(90.0); //some amout of safety 
     public static final double kG = 0.240; 
->>>>>>> d3412fbe61b7243887dcf1d62a7d1181277eb25a
     public static final CANBus CAN_BUS = new CANBus("canivore");
     
     public static final TalonFXConfiguration ROLLER_MOTOR_CONFIGURATION = 
