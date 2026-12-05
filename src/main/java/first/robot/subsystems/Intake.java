@@ -48,17 +48,7 @@ public class Intake extends StateMachine<IntakeState> {
     }
 
     @Override
-    public IntakeState getNextState(IntakeState currentState) {
-        return currentState;
-    }
-
-    @Override
     public void periodic(IntakeState currentState) {
-        IntakeState nextState = getNextState(currentState);
-        if (nextState != currentState) {
-            setState(nextState);
-            return;
-        }
 
         switch (currentState) {
             case IDLE -> {setPivotAngle(IntakeConstants.MIN_ANGLE_COM_WRT_ROTATION_AXIS); setRollerVoltage(0.0);}
