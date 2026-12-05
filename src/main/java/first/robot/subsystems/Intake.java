@@ -6,7 +6,11 @@ import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.team6962.lib.StateMachine;
-
+/**
+ * Has 3 states; Intaking, Extaking, and Idle
+ * pivotMotor controls arm motion and rollerMotor intakes Algae
+ * Intake
+ */
 public class Intake extends StateMachine<IntakeState> {
     private TalonFX rollerMotor;
     private TalonFX pivotMotor;
