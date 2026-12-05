@@ -20,7 +20,6 @@ public class Intake extends StateMachine<IntakeState> {
         pivotMotor.getConfigurator().apply(IntakeConstants.PIVOT_MOTOR_CONFIGURATION);
         rollerMotor.getConfigurator().apply(IntakeConstants.ROLLER_MOTOR_CONFIGURATION);
 
-        zeroPivot();
         setState(IntakeState.IDLE);
     }
 

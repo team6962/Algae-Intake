@@ -27,7 +27,7 @@ public class IntakeConstants {
     public static final Mass MOVING_MASS = Pounds.of(3.677);
     public static final MomentOfInertia MOI = KilogramSquareMeters.of(0.139632); 
     public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291);
-    public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(133.04726291);
+    public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(90);
     public static final double kG = 0.521;
     public static final CANBus CAN_BUS = new CANBus("canivore");
     

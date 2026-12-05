@@ -3,6 +3,7 @@ package first.robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
+import org.wpilib.command3.button.RobotModeTriggers;
 import org.wpilib.framework.OpModeRobot;
 import first.robot.subsystems.Intake;
 import first.robot.subsystems.IntakeState;
@@ -23,7 +24,7 @@ public class Robot extends OpModeRobot {
     driver.leftBumper()
         .onTrue(intake.setStateCommand(IntakeState.EXTAKING))
         .onFalse(intake.setStateCommand(IntakeState.IDLE));
-    driver.a()
+    driver.a().and(RobotModeTriggers.disabled())
         .onTrue(Command.noRequirements(co -> intake.zeroPivot()).named("Zero Intake"));
   }
 
