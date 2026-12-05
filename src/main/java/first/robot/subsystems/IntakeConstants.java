@@ -28,7 +28,7 @@ public class IntakeConstants {
     public static final MomentOfInertia MOI = KilogramSquareMeters.of(0.139632); 
     public static final Angle MIN_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(33.04726291);
     public static final Angle MAX_ANGLE_COM_WRT_ROTATION_AXIS = Degrees.of(133.04726291);
-    public static final double kG = 0.521;
+    public static final double kG = 0.240;
     public static final CANBus CAN_BUS = new CANBus("canivore");
     
     public static final TalonFXConfiguration ROLLER_MOTOR_CONFIGURATION = 
@@ -45,9 +45,9 @@ public class IntakeConstants {
                 .withInverted(InvertedValue.CounterClockwise_Positive))
         .withSlot0(
             new Slot0Configs()
-                .withKA(0.026)
-                .withKP(21.285)
-                .withKD(0.947)
+                .withKA(0.005)
+                .withKP(18.328)
+                .withKD(0.398)
                 .withKV(0.643)
         )
         .withFeedback(
