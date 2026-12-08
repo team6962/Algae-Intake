@@ -1,4 +1,4 @@
-package first.robot.subsystems;
+package first.robot.subsystems.intake;
 
 import org.wpilib.units.measure.Angle;
 

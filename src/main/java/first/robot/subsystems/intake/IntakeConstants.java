@@ -1,4 +1,4 @@
-package first.robot.subsystems;
+package first.robot.subsystems.intake;
 
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
